@@ -76,75 +76,10 @@ class Ui_MainWindow(object):
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.gridLayout = QGridLayout()
         self.gridLayout.setObjectName(u"gridLayout")
-        self.sourceDir = QLineEdit(self.layoutWidget)
-        self.sourceDir.setObjectName(u"sourceDir")
-
-        self.gridLayout.addWidget(self.sourceDir, 3, 1, 1, 1)
-
-        self.sigmaSlider = QSlider(self.layoutWidget)
-        self.sigmaSlider.setObjectName(u"sigmaSlider")
-        self.sigmaSlider.setMinimum(1)
-        self.sigmaSlider.setMaximum(10)
-        self.sigmaSlider.setValue(2)
-        self.sigmaSlider.setOrientation(Qt.Orientation.Horizontal)
-        self.sigmaSlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
-        self.sigmaSlider.setTickInterval(1)
-
-        self.gridLayout.addWidget(self.sigmaSlider, 0, 1, 1, 1)
-
         self.label_6 = QLabel(self.layoutWidget)
         self.label_6.setObjectName(u"label_6")
 
         self.gridLayout.addWidget(self.label_6, 4, 0, 1, 1)
-
-        self.label_3 = QLabel(self.layoutWidget)
-        self.label_3.setObjectName(u"label_3")
-
-        self.gridLayout.addWidget(self.label_3, 1, 0, 1, 1)
-
-        self.amountDisplay = QLineEdit(self.layoutWidget)
-        self.amountDisplay.setObjectName(u"amountDisplay")
-        self.amountDisplay.setAutoFillBackground(False)
-        self.amountDisplay.setStyleSheet(u"")
-
-        self.gridLayout.addWidget(self.amountDisplay, 1, 2, 1, 1)
-
-        self.label_5 = QLabel(self.layoutWidget)
-        self.label_5.setObjectName(u"label_5")
-
-        self.gridLayout.addWidget(self.label_5, 3, 0, 1, 1)
-
-        self.sourceFileBrowse = QPushButton(self.layoutWidget)
-        self.sourceFileBrowse.setObjectName(u"sourceFileBrowse")
-
-        self.gridLayout.addWidget(self.sourceFileBrowse, 3, 2, 1, 1)
-
-        self.label_2 = QLabel(self.layoutWidget)
-        self.label_2.setObjectName(u"label_2")
-
-        self.gridLayout.addWidget(self.label_2, 0, 0, 1, 1)
-
-        self.label_7 = QLabel(self.layoutWidget)
-        self.label_7.setObjectName(u"label_7")
-
-        self.gridLayout.addWidget(self.label_7, 2, 0, 1, 1)
-
-        self.targetFileBrowse = QPushButton(self.layoutWidget)
-        self.targetFileBrowse.setObjectName(u"targetFileBrowse")
-
-        self.gridLayout.addWidget(self.targetFileBrowse, 4, 2, 1, 1)
-
-        self.targetDir = QLineEdit(self.layoutWidget)
-        self.targetDir.setObjectName(u"targetDir")
-
-        self.gridLayout.addWidget(self.targetDir, 4, 1, 1, 1)
-
-        self.sigmaDisplay = QLineEdit(self.layoutWidget)
-        self.sigmaDisplay.setObjectName(u"sigmaDisplay")
-        self.sigmaDisplay.setAutoFillBackground(False)
-        self.sigmaDisplay.setStyleSheet(u"")
-
-        self.gridLayout.addWidget(self.sigmaDisplay, 0, 2, 1, 1)
 
         self.amountSlider = QSlider(self.layoutWidget)
         self.amountSlider.setObjectName(u"amountSlider")
@@ -157,10 +92,85 @@ class Ui_MainWindow(object):
 
         self.gridLayout.addWidget(self.amountSlider, 1, 1, 1, 1)
 
+        self.label_3 = QLabel(self.layoutWidget)
+        self.label_3.setObjectName(u"label_3")
+
+        self.gridLayout.addWidget(self.label_3, 1, 0, 1, 1)
+
+        self.sourceDir = QLineEdit(self.layoutWidget)
+        self.sourceDir.setObjectName(u"sourceDir")
+
+        self.gridLayout.addWidget(self.sourceDir, 3, 1, 1, 1)
+
+        self.label_2 = QLabel(self.layoutWidget)
+        self.label_2.setObjectName(u"label_2")
+
+        self.gridLayout.addWidget(self.label_2, 0, 0, 1, 1)
+
         self.colorMap = QComboBox(self.layoutWidget)
         self.colorMap.setObjectName(u"colorMap")
 
         self.gridLayout.addWidget(self.colorMap, 2, 1, 1, 1)
+
+        self.label_5 = QLabel(self.layoutWidget)
+        self.label_5.setObjectName(u"label_5")
+
+        self.gridLayout.addWidget(self.label_5, 3, 0, 1, 1)
+
+        self.sigmaDisplay = QLineEdit(self.layoutWidget)
+        self.sigmaDisplay.setObjectName(u"sigmaDisplay")
+        self.sigmaDisplay.setAutoFillBackground(False)
+        self.sigmaDisplay.setStyleSheet(u"")
+
+        self.gridLayout.addWidget(self.sigmaDisplay, 0, 2, 1, 1)
+
+        self.targetFileBrowse = QPushButton(self.layoutWidget)
+        self.targetFileBrowse.setObjectName(u"targetFileBrowse")
+
+        self.gridLayout.addWidget(self.targetFileBrowse, 4, 2, 1, 1)
+
+        self.sourceFileBrowse = QPushButton(self.layoutWidget)
+        self.sourceFileBrowse.setObjectName(u"sourceFileBrowse")
+
+        self.gridLayout.addWidget(self.sourceFileBrowse, 3, 2, 1, 1)
+
+        self.sigmaSlider = QSlider(self.layoutWidget)
+        self.sigmaSlider.setObjectName(u"sigmaSlider")
+        self.sigmaSlider.setMinimum(1)
+        self.sigmaSlider.setMaximum(10)
+        self.sigmaSlider.setValue(2)
+        self.sigmaSlider.setOrientation(Qt.Orientation.Horizontal)
+        self.sigmaSlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
+        self.sigmaSlider.setTickInterval(1)
+
+        self.gridLayout.addWidget(self.sigmaSlider, 0, 1, 1, 1)
+
+        self.amountDisplay = QLineEdit(self.layoutWidget)
+        self.amountDisplay.setObjectName(u"amountDisplay")
+        self.amountDisplay.setAutoFillBackground(False)
+        self.amountDisplay.setStyleSheet(u"")
+
+        self.gridLayout.addWidget(self.amountDisplay, 1, 2, 1, 1)
+
+        self.label_7 = QLabel(self.layoutWidget)
+        self.label_7.setObjectName(u"label_7")
+
+        self.gridLayout.addWidget(self.label_7, 2, 0, 1, 1)
+
+        self.targetDir = QLineEdit(self.layoutWidget)
+        self.targetDir.setObjectName(u"targetDir")
+
+        self.gridLayout.addWidget(self.targetDir, 4, 1, 1, 1)
+
+        self.label_12 = QLabel(self.layoutWidget)
+        self.label_12.setObjectName(u"label_12")
+
+        self.gridLayout.addWidget(self.label_12, 5, 0, 1, 1)
+
+        self.rotationAngle = QComboBox(self.layoutWidget)
+        self.rotationAngle.setObjectName(u"rotationAngle")
+
+        self.gridLayout.addWidget(self.rotationAngle, 5, 1, 1, 1)
 
         self.gridLayout.setColumnStretch(0, 1)
         self.gridLayout.setColumnStretch(1, 5)
@@ -293,24 +303,28 @@ class Ui_MainWindow(object):
         self.actionAbout.setText(QCoreApplication.translate("MainWindow", u"About", None))
         self.label.setText(QCoreApplication.translate("MainWindow", u"Sharper Image", None))
         self.label_4.setText(QCoreApplication.translate("MainWindow", u"(A tool for sharpening images)", None))
+        self.label_6.setText(QCoreApplication.translate("MainWindow", u"Target directory:", None))
+#if QT_CONFIG(tooltip)
+        self.amountSlider.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>This variable is simply a multiplier for the details captured by the unsharp mask. The greater this value, the more pronounced the captured details will be. The recommended default value for herring otolith images is 17.</p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.label_3.setText(QCoreApplication.translate("MainWindow", u"Amount:", None))
+        self.label_2.setText(QCoreApplication.translate("MainWindow", u"Sigma:", None))
+#if QT_CONFIG(tooltip)
+        self.colorMap.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>An optional application of a color map to the enhanced images.</p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.label_5.setText(QCoreApplication.translate("MainWindow", u"Source directory:", None))
+        self.targetFileBrowse.setText(QCoreApplication.translate("MainWindow", u"Browse...", None))
+        self.sourceFileBrowse.setText(QCoreApplication.translate("MainWindow", u"Browse...", None))
 #if QT_CONFIG(tooltip)
         self.sigmaSlider.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>This is the sigma value to be used in the gaussian filter. The greater the sigma, the sharper the resulting image. The recommened default value for herring is 2.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
 #if QT_CONFIG(whatsthis)
         self.sigmaSlider.setWhatsThis(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>this is something!!</p></body></html>", None))
 #endif // QT_CONFIG(whatsthis)
-        self.label_6.setText(QCoreApplication.translate("MainWindow", u"Target directory:", None))
-        self.label_3.setText(QCoreApplication.translate("MainWindow", u"Amount:", None))
-        self.label_5.setText(QCoreApplication.translate("MainWindow", u"Source directory:", None))
-        self.sourceFileBrowse.setText(QCoreApplication.translate("MainWindow", u"Browse...", None))
-        self.label_2.setText(QCoreApplication.translate("MainWindow", u"Sigma:", None))
         self.label_7.setText(QCoreApplication.translate("MainWindow", u"Color filter:", None))
-        self.targetFileBrowse.setText(QCoreApplication.translate("MainWindow", u"Browse...", None))
+        self.label_12.setText(QCoreApplication.translate("MainWindow", u"Rotation angle:", None))
 #if QT_CONFIG(tooltip)
-        self.amountSlider.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>This variable is simply a multiplier for the details captured by the unsharp mask. The greater this value, the more pronounced the captured details will be. The recommended default value for herring otolith images is 17.</p></body></html>", None))
-#endif // QT_CONFIG(tooltip)
-#if QT_CONFIG(tooltip)
-        self.colorMap.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>An optional application of a color map to the enhanced images.</p></body></html>", None))
+        self.rotationAngle.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>An optional application of a color map to the enhanced images.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.label_9.setText(QCoreApplication.translate("MainWindow", u"Before:", None))
         self.label_10.setText(QCoreApplication.translate("MainWindow", u"After:", None))

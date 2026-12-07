@@ -1,3 +1,5 @@
+import logging
+import mimetypes
 import os.path
 import sys
 import time
@@ -30,6 +32,7 @@ class MainWindow(QMainWindow):
 
         # initialize controls
         self.disable_controls(False)
+        self.original_filename = get_asset_path("original_otolith.tif")
 
         # initialize the options for the color map combobox
         options = [
@@ -61,6 +64,18 @@ class MainWindow(QMainWindow):
             self.ui.colorMap.addItem(label, value)
         self.ui.colorMap.currentIndexChanged.connect(self.update_image)
 
+        rotation_options = [
+            ("no rotation", None),
+            ("90 degrees", cv2.ROTATE_90_CLOCKWISE),
+            ("180 degrees", cv2.ROTATE_180),
+            ("270 degrees", cv2.ROTATE_90_COUNTERCLOCKWISE),
+        ]
+
+        for label, value in rotation_options:
+            self.ui.rotationAngle.addItem(label, value)
+        self.ui.rotationAngle.currentIndexChanged.connect(self.update_image)
+
+
         self.load_defaults()
 
         # set the slider values into the appropriate text boxes
@@ -73,7 +88,6 @@ class MainWindow(QMainWindow):
         self.ui.amountDisplay.editingFinished.connect(self.validate_amount_text)
 
         # insert the original otolith pic into the appropriate label widget
-        self.original_filename = get_asset_path("original_otolith.tif")
         original_pixmap = QPixmap(self.original_filename)
         original_pixmap = original_pixmap.scaled(
             QSize(500, 500),
@@ -111,6 +125,7 @@ class MainWindow(QMainWindow):
         last_sigma = self.settings.value("last_sigma", 2)
         last_amount = self.settings.value("last_amount", 17)
         last_color_map = self.settings.value("last_color_map", None)
+        last_rotation_angle = self.settings.value("last_rotation_angle", None)
 
         self.ui.sourceDir.setText(last_source_dir)
         self.ui.targetDir.setText(last_target_dir)
@@ -119,6 +134,11 @@ class MainWindow(QMainWindow):
         color_map_idx = self.ui.colorMap.findData(last_color_map)
         if color_map_idx > -1:
             self.ui.colorMap.setCurrentIndex(color_map_idx)
+
+        rotation_angle_idx = self.ui.rotationAngle.findData(last_rotation_angle)
+        if rotation_angle_idx > -1:
+            self.ui.rotationAngle.setCurrentIndex(rotation_angle_idx)
+
         self.ui.status.setText("Ready.")
 
     def restore_defaults(self):
@@ -163,34 +183,48 @@ The code repository is located at:  <a href='https://github.com/dfo-gulf-science
             return
 
         # let's create a memory
-        total_files = [f for f in os.listdir(source_dir) if os.path.isfile(os.path.join(source_dir, f))].__len__()
+        target_files = []
+        for f in os.listdir(source_dir):
+            og_path = os.path.join(source_dir, f)
+            if os.path.isfile(og_path) and "-enhanced" not in f:
+                mime_type, encoding = mimetypes.guess_type(og_path)
+                if mime_type and "image" in mime_type:
+                    target_files.append(og_path)
+
         idx = 0
         self.ui.progressBar.setMinimum(0)
-        self.ui.progressBar.setMaximum(total_files)
+        self.ui.progressBar.setMaximum(target_files.__len__())
         self.ui.progressBar.setValue(0)
-        self.update_file_status(0, total_files)
+        self.update_file_status(0, target_files.__len__())
         sigma = self.ui.sigmaSlider.value()
         amount = self.ui.amountSlider.value()
         color_map = self.ui.colorMap.currentData()
+        rotation_angle = self.ui.rotationAngle.currentData()
 
         self.settings.setValue("last_source_dir", source_dir)
         self.settings.setValue("last_target_dir", target_dir)
+        self.settings.setValue("last_rotation_angle", rotation_angle)
         self.settings.setValue("last_color_map", color_map)
         self.settings.setValue("last_sigma", sigma)
         self.settings.setValue("last_amount", amount)
 
-        for f in os.listdir(source_dir):
+        for f in target_files:
             try:
-                og_path = os.path.join(source_dir, f)
-                if os.path.isfile(og_path):
-                    # we want to make sure we are not going to inadvertently overwrite the original file
-                    new_f = f.split(".")[0] + "-enhanced." + f.split(".")[-1]
-                    new_path = os.path.join(target_dir, new_f)
-                    img = cv2.imread(og_path, cv2.IMREAD_GRAYSCALE)
-                    new_data = sharpen(img, sigma, amount)
-                    if color_map is not None:
-                        new_data = cv2.applyColorMap(new_data, color_map)
-                    cv2.imwrite(new_path, img=new_data)
+                # we want to make sure we are not going to inadvertently overwrite the original file
+                new_f = f.split("/")[-1].split(".")[0] + "-enhanced." + f.split(".")[-1]
+                print(target_dir)
+                print(new_f)
+                new_path = os.path.join(target_dir, new_f)
+                img = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
+                new_data = sharpen(img, sigma, amount)
+
+                if color_map is not None:
+                    new_data = cv2.applyColorMap(new_data, color_map)
+
+                if rotation_angle is not None:
+                    new_data = cv2.rotate(new_data, rotation_angle)
+
+                cv2.imwrite(new_path, img=new_data)
 
             except BaseException as exc:
                 QMessageBox.information(self, "Error",
@@ -203,7 +237,7 @@ The code repository is located at:  <a href='https://github.com/dfo-gulf-science
 
             finally:
                 idx += 1
-                self.update_file_status(idx, total_files)
+                self.update_file_status(idx, target_files.__len__())
                 self.ui.progressBar.setValue(idx)
                 QCoreApplication.processEvents()
                 if self.is_cancelled:
@@ -230,6 +264,7 @@ The code repository is located at:  <a href='https://github.com/dfo-gulf-science
         self.ui.amountSlider.setDisabled(value)
         self.ui.amountDisplay.setDisabled(value)
         self.ui.colorMap.setDisabled(value)
+        self.ui.rotationAngle.setDisabled(value)
         self.ui.proceedButton.setDisabled(value)
         self.ui.cancelButton.setDisabled(not value)
 
@@ -277,8 +312,12 @@ The code repository is located at:  <a href='https://github.com/dfo-gulf-science
         original_data = cv2.imread(self.original_filename)
         new_data = sharpen(original_data, sigma, amount)
         color_map = self.ui.colorMap.currentData()
+
+        rotation_angle = self.ui.rotationAngle.currentData()
         if color_map is not None:
             new_data = cv2.applyColorMap(new_data, color_map)
+        if rotation_angle is not None:
+            new_data = cv2.rotate(new_data, rotation_angle)
 
         # 1. Compress the OpenCV BGR array into a JPG/PNG memory buffer
         _, buffer = cv2.imencode('.png', new_data)

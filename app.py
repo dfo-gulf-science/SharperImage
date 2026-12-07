@@ -212,8 +212,6 @@ The code repository is located at:  <a href='https://github.com/dfo-gulf-science
             try:
                 # we want to make sure we are not going to inadvertently overwrite the original file
                 new_f = f.split("/")[-1].split(".")[0] + "-enhanced." + f.split(".")[-1]
-                print(target_dir)
-                print(new_f)
                 new_path = os.path.join(target_dir, new_f)
                 img = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
                 new_data = sharpen(img, sigma, amount)
